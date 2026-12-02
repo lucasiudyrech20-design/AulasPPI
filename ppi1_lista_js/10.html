@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Aritmética</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+        #calculadora {
+            width: 210px;
+            margin: auto;
+            background-color: lightblue;
+            padding: 10px;
+        }
+        #visor {
+            width: 190px;
+            height: 40px;
+            background-color: #222;
+            color: white;
+            font-size: 25px;
+            text-align: right;
+            padding: 10px;
+            margin-bottom: 5px;
+        }
+        button {
+            width: 48px;
+            height: 40px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .operacao {
+            background-color: lightgray;
+        }
+        .igual {
+            background-color: coral;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Calculadora</h1>
+    <div id="calculadora">
+        <div id="visor">0</div>
+
+        <button class="operacao" onclick="calcular('+')">+</button>
+        <button class="operacao" onclick="calcular('-')">-</button>
+        <button class="operacao" onclick="calcular('*')">×</button>
+        <button class="operacao" onclick="calcular('/')">÷</button>
+        <br>
+        <button onclick="digitar('7')">7</button>
+        <button onclick="digitar('8')">8</button>
+        <button onclick="digitar('9')">9</button>
+        <button class="igual" onclick="resultado()" rowspan="4">=</button>
+        <br>
+        <button onclick="digitar('4')">4</button>
+        <button onclick="digitar('5')">5</button>
+        <button onclick="digitar('6')">6</button>
+        <br>
+        <button onclick="digitar('1')">1</button>
+        <button onclick="digitar('2')">2</button>
+        <button onclick="digitar('3')">3</button>
+        <br>
+        <button onclick="digitar('0')">0</button>
+        <button onclick="digitar('.')">.</button>
+        <button onclick="limpar()">AC</button>
+    </div>
+
+    <script>
+    let valor1 = 0;
+    let operador = "";
+    let valorAtual = "0";
+    let expressao = "";
+    let novoNumero = false;
+
+    function digitar(numero) {
+        if (novoNumero) {
+            valorAtual = "0";
+            novoNumero = false;
+        }
+
+        if (numero == "." && valorAtual.includes(".")) {
+            return;
+        }
+
+        if (valorAtual == "0" && numero != ".") {
+            valorAtual = numero;
+        }
+        else {
+            valorAtual += numero;
+        }
+
+        document.getElementById("visor").innerHTML =
+            expressao + valorAtual;
+    }
+
+    function calcular(op) {
+        valor1 = parseFloat(valorAtual);
+        operador = op;
+        let simbolo = op;
+
+        if (op == "*") {
+            simbolo = "×";
+        }
+        else if (op == "/") {
+            simbolo = "÷";
+        }
+
+        expressao = valor1 + " " + simbolo + " ";
+        novoNumero = true;
+        document.getElementById("visor").innerHTML = expressao;
+    }
+
+    function resultado() {
+        let valor2 = parseFloat(valorAtual);
+        let resultado;
+
+        if (operador == "+") {
+            resultado = valor1 + valor2;
+        }
+        else if (operador == "-") {
+            resultado = valor1 - valor2;
+        }
+        else if (operador == "*") {
+            resultado = valor1 * valor2;
+        }
+        else if (operador == "/") {
+            if (valor2 == 0) {
+                alert("Não é possível dividir por zero!");
+                limpar();
+                return;
+            }
+            resultado = valor1 / valor2;
+        }
+        else {
+            return;
+        }
+        document.getElementById("visor").innerHTML = expressao + valor2 + " = " + resultado;
+        valorAtual = String(resultado);
+        expressao = "";
+        operador = "";
+        novoNumero = true;
+    }
+
+    function limpar() {
+        valor1 = 0;
+        operador = "";
+        valorAtual = "0";
+        expressao = "";
+        novoNumero = false;
+        document.getElementById("visor").innerHTML = "0";
+    }
+    </script>
+</body>
+</html>

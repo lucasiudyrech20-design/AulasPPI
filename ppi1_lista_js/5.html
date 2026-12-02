@@ -2,8 +2,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sorteio de Números</title>
 
     <style>
@@ -81,13 +79,15 @@
 
             let encontrado = numerosSorteados.find( item => item.numero === numero );
 
-            if (encontrado) {encontrado.quantidade++; }
-            else {
-                numerosSorteados.push({
+            if (encontrado) {
+                encontrado.quantidade++; 
+
+            }else{numerosSorteados.push({
                     numero: numero,
                     quantidade: 1
                 });
             }
+            
             resultado.innerText = "Número sorteado: " + numero;
             historico.innerHTML = "";
 

@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Eventos JavaScript</title>
+</head>
+<body>
+
+    <button id="alertButton">Clique aqui</button>
+
+    <input type="text" id="textInput" placeholder="Digite algo">
+
+    <div id="hoverDiv">Passe o mouse aqui</div>
+
+    <select id="colorSelect">
+        <option value="">Escolha uma cor</option>
+        <option value="blue">Azul</option>
+        <option value="green">Verde</option>
+        <option value="red">Vermelho</option>
+    </select>
+
+    <script>
+        // a) Evento de clique no botão
+        document.getElementById("alertButton").addEventListener("click", function() {
+            alert("Você clicou no botão!");
+        });
+
+        // b) Evento keydown: exibir tecla no console
+        document.getElementById("textInput").addEventListener("keydown", function(event) {
+            console.log(event.key);
+        });
+
+        // c) Evento focus: mudar fundo do campo para amarelo
+        document.getElementById("textInput").addEventListener("focus", function() {
+            this.style.backgroundColor = "yellow";
+        });
+
+        // d) Evento blur: restaurar cor original
+        document.getElementById("textInput").addEventListener("blur", function() {
+            this.style.backgroundColor = "";
+        });
+
+        // e) Evento mouseover: mudar cor da div
+        document.getElementById("hoverDiv").addEventListener("mouseover", function() {
+            this.style.backgroundColor = "lightblue";
+        });
+
+        // f) Evento mouseout: restaurar cor original da div
+        document.getElementById("hoverDiv").addEventListener("mouseout", function() {
+            this.style.backgroundColor = "";
+        });
+
+        // g) Evento change: alterar cor de fundo da página
+        document.getElementById("colorSelect").addEventListener("change", function() {
+            document.body.style.backgroundColor = this.value;
+        });
+    </script>
+
+</body>
+</html>

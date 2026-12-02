@@ -6,25 +6,16 @@
     <title>Números Primos</title>
 </head>
 <body>
-
     <h2>Encontrar números primos</h2>
-
     <label for="inicio">Número inicial:</label>
-    <input type="number" id="inicio">
-
-    <br><br>
+    <input type="number" id="inicio"><br>
 
     <label for="fim">Número final:</label>
-    <input type="number" id="fim">
-
-    <br><br>
-
+    <input type="number" id="fim"><br>
     <button onclick="verificar()">Verificar</button>
-
     <div id="resultadoPrimos"></div>
 
     <script>
-
         function ehPrimo(n) {
             if(n < 2) {
                 return false;
@@ -40,12 +31,9 @@
         }
 
         function verificar() {
-
             let inicio = Number(document.getElementById("inicio").value);
             let fim = Number(document.getElementById("fim").value);
-
             let resultado = document.getElementById("resultadoPrimos");
-
             resultado.innerHTML = "";
 
             if(document.getElementById("inicio").value == "" ||
@@ -54,13 +42,11 @@
                 return;
             }
 
-            // Normalizar os limites
             if(inicio > fim) {
                 let aux = inicio;
                 inicio = fim;
                 fim = aux;
             }
-
             let primos = [];
 
             for(let i = inicio; i <= fim; i++) {
@@ -75,7 +61,6 @@
                 resultado.innerHTML = "Nenhum número primo encontrado.";
             }
         }
-
     </script>
 
 </body>

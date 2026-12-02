@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Alteração de Cores</title>
+</head>
+<body>
+    <div id="bloco1" style="width: 110px; height: 100px; display: inline-block;"></div>
+    <div id="bloco2" style="width: 110px; height: 100px; display: inline-block;"></div>
+    <div id="bloco3" style="width: 110px; height: 100px; display: inline-block;"></div>
+    <div id="bloco4" style="width: 110px; height: 100px; display: inline-block;"></div>
+    <div id="bloco5" style="width: 110px; height: 100px; display: inline-block;"></div>
+
+    <script>
+        function gerarCor() {
+            let letras = "0123456789ABCDEF";
+            let cor = "#";
+            
+            for (let i = 0; i < 6; i++) {
+                cor += letras[Math.floor(Math.random() * 16)];
+            }
+            return cor;
+        }
+
+        function alterarCores() {
+            for (let i = 1; i <= 5; i++) {
+                let cor = gerarCor();
+                let bloco = document.getElementById("bloco" + i);
+                bloco.style.backgroundColor = cor;
+                bloco.innerHTML = cor.substring(1);
+            }
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key == " ") {
+                alterarCores();
+            }
+        });
+        alterarCores();
+
+    </script>
+</body>
+</html>

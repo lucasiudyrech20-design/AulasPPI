@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>12.html</title>
+</head>
+<body>
+
+    <input type="text" id="nameInput" placeholder="Digite seu nome">
+    <button id="saveButton">Salvar</button>
+    <p id="greeting"></p>
+
+    <script>
+        // Recuperar o nome salvo no localStorage
+        let nome = localStorage.getItem("nome");
+
+        if (nome) {
+            document.getElementById("greeting").textContent = "Olá, " + nome + "!";
+        }
+
+        // Salvar o nome digitado
+        document.getElementById("saveButton").addEventListener("click", function() {
+            let nome = document.getElementById("nameInput").value;
+
+            localStorage.setItem("nome", nome);
+
+            document.getElementById("greeting").textContent = "Olá, " + nome + "!";
+        });
+    </script>
+
+</body>
+</html>

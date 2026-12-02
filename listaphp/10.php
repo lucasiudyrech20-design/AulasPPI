@@ -64,9 +64,7 @@
         } else {
             echo "Peso e altura devem ser maiores que zero!";
         }
-
     }
-
     ?>
 
 </body>

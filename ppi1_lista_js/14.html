@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Captura de Teclas</title>
+</head>
+<body>
+    <h1>Captura de Teclas do Teclado</h1>
+    <div id="saida"></div>
+
+    <script>
+        document.addEventListener("keydown", function(event) {
+            document.getElementById("saida").textContent += event.key + " ";
+            console.log(event.key);
+        });
+    </script>
+
+</body>
+</html>
